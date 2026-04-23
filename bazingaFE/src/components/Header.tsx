@@ -42,6 +42,7 @@ const Header = () => {
     { label: "MOVIES", to: "/#movies" },
     { label: "TV SHOWS", to: "/#tv-shows" },
     { label: "GAMES", to: "/#games" },
+    { label: "WATCH", to: "/watch" },
     { label: "YOUR LIBRARY", to: "/library" },
   ];
 
@@ -187,6 +188,12 @@ const Header = () => {
                       ))}
                     </div>
                   </NavigationMenuContent>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <Link to="/watch" className="text-sm font-semibold text-foreground/80 hover:text-foreground transition-colors px-4 py-2">
+                    WATCH
+                  </Link>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
