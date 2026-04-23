@@ -5,8 +5,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { CartProvider } from "@/contexts/CartContext";
 import { WishlistProvider } from "@/contexts/WishlistContext";
-import { AuthProvider } from "@/contexts/AuthContext";
+import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import Index from "./pages/Index";
+import Landing from "./pages/Landing";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import Auth from "./pages/Auth";
@@ -20,8 +21,14 @@ import SubscriptionCheckout from "./pages/SubscriptionCheckout";
 import Library from "./pages/Library";
 import ComicReader from "./pages/ComicReader";
 import UnderConstruction from "./pages/UnderConstruction";
+import Watch from "./pages/Watch";
 
 const queryClient = new QueryClient();
+
+const Home = () => {
+  const { user } = useAuth();
+  return user ? <Index /> : <Landing />;
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -33,7 +40,7 @@ const App = () => (
             <Sonner />
             <BrowserRouter>
               <Routes>
-                <Route path="/" element={<Index />} />
+                <Route path="/" element={<Home />} />
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/checkout" element={<Checkout />} />
                 <Route path="/auth" element={<Auth />} />
@@ -45,6 +52,7 @@ const App = () => (
                 <Route path="/subscription-checkout" element={<SubscriptionCheckout />} />
                 <Route path="/library" element={<Library />} />
                 <Route path="/read/:id" element={<ComicReader />} />
+                <Route path="/watch" element={<Watch />} />
                 <Route path="/under-construction" element={<UnderConstruction />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
